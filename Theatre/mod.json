@@ -5,7 +5,7 @@
   "name": "Theatre (2D engine)",
   "version": "0.1.0",
   "authors": [
-    "Persistent Mission project"
+    "Mrprofilen"
   ],
   "description": "A 2D engine layer for game modes: a large map with a vertical camera and mouse-wheel zoom, culling, a map sheet, and fixes that let PerfKit, TrueSight, Wayfinder and Squad Tactics work on big maps. Does nothing until a mode built on it starts a mission.",
   "category": "Core",
