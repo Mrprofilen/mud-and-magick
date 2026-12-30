@@ -1,0 +1,99 @@
+#:schema https://gamiseus.github.io/schemas/config.schema.json
+# Theatre: camera keys and test aids. They do something only on a Theatre map.
+id = "theatre"
+name = "Theatre"
+
+[[options]]
+id = "time_controls"
+label = "Time Controls"
+type = "checkbox"
+default = true
+description = "Shows the pause / x1 / x2 / x4 / x10 bar on Theatre maps and enables its keys"
+
+[[options]]
+id = "drop_on_contact"
+label = "Back To x1 On Contact"
+type = "checkbox"
+default = false
+description = "When the game runs faster than x1, go back to x1 as soon as anyone fires near your soldiers"
+
+[[keybinds]]
+id = "theatre_map"
+name = "Map Sheet"
+category = "Camera"
+default = "m"
+tab = "Theatre"
+description = "Opens and closes the map sheet"
+on_trigger = "Theatre.toggleMap"
+
+[[keybinds]]
+id = "theatre_center"
+name = "Centre Camera On Squad"
+category = "Camera"
+default = "home"
+tab = "Theatre"
+description = "Moves the camera to your soldiers"
+on_trigger = "Theatre.centerOnSquad"
+
+[[keybinds]]
+id = "theatre_zoom_in"
+name = "Zoom In"
+category = "Camera"
+default = "pageup"
+tab = "Theatre"
+description = "Zooms in (the mouse wheel does too)"
+on_trigger = "Theatre.zoomIn"
+
+[[keybinds]]
+id = "theatre_zoom_out"
+name = "Zoom Out"
+category = "Camera"
+default = "pagedown"
+tab = "Theatre"
+description = "Zooms out (the mouse wheel does too)"
+on_trigger = "Theatre.zoomOut"
+
+[[keybinds]]
+id = "theatre_grid"
+name = "Toggle Sector Grid"
+category = "Camera"
+default = "insert"
+tab = "Theatre"
+description = "Shows the 2048 px sector grid with its names"
+on_trigger = "Theatre.toggleGrid"
+
+[[keybinds]]
+id = "theatre_gc_pause"
+name = "Pause Garbage Collector (60 s)"
+category = "Diagnostics"
+default = "g"
+tab = "Theatre"
+description = "Test aid: pauses Lua's garbage collector for 60 s, then times one full collection (see the log)"
+on_trigger = "Theatre.toggleGCPause"
+
+[[keybinds]]
+id = "theatre_pause"
+name = "Pause / Resume"
+category = "Time"
+default = "p"
+tab = "Theatre"
+description = "Stops and restarts the battle (orders can still be given); the game's own pause menu is unchanged"
+on_trigger = "Theatre.togglePause"
+
+[[keybinds]]
+id = "theatre_faster"
+name = "Faster"
+category = "Time"
+default = "="
+tab = "Theatre"
+description = "Next speed: x1, x2, x4, x10"
+on_trigger = "Theatre.speedUp"
+
+[[keybinds]]
+id = "theatre_slower"
+name = "Slower"
+category = "Time"
+default = "-"
+tab = "Theatre"
+description = "Previous speed: x10, x4, x2, x1"
+on_trigger = "Theatre.speedDown"

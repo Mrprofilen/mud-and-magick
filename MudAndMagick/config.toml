@@ -1,0 +1,11 @@
+id = "mud_and_magick"
+name = "Mud and Magick"
+
+[[modes]]
+id = "mm_expedition"
+title = "Mud and Magick"
+subtitle = "Start a new world or continue your last one"
+description = "Hire a party in a frontier camp and fight your way down Blackroot Cavern, or try the endless Hollowdeep. You can look up and change all keys in Settings (F1)."
+priority = 55
+on_click = "MudMagick.open"
+icon = "Mods/mud_and_magick/card.png"

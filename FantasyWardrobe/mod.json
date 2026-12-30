@@ -1,0 +1,17 @@
+{
+  "$schema": "https://gamiseus.github.io/schemas/mod.schema.json",
+  "schema_version": 1,
+  "id": "fantasy_wardrobe",
+  "name": "Fantasy Wardrobe",
+  "version": "0.1.0",
+  "authors": ["Mrprofilen"],
+  "description": "Elves whose hair, clothes, armour, cloaks and headgear are separate painted layers, stacked per soldier and drawn in every pose, and melee weapons and bows held properly. The character sprites of a fantasy conversion.",
+  "category": "Visuals",
+  "tags": ["units", "art"],
+  "game_version": ">=0.5.3",
+  "load_priority": 30,
+  "relationships": {
+    "load_after": ["modular-soldiers"]
+  },
+  "entry_patch": "qm.toml"
+}

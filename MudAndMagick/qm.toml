@@ -1,0 +1,434 @@
+[manifest]
+version = "0.10.0"
+priority = 70
+
+# The window icon and the title need no patch: assets/ui replaces the game's files. The emblem is a new picture, the
+# global mm_emblem.
+[sprites.mm_emblem]
+new = true
+size = [400, 339]
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:menu"
+source = "lua/menu.lua"
+name = "includes/mud_and_magick/menu"
+before = "main.lua"
+
+[[patches]]
+[patches.pattern]
+target = "main.lua"
+pattern = 'require "includes/directives"'
+position = "after"
+times = 1
+payload = 'require "includes/mud_and_magick/menu"'
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:ranks"
+source = "lua/ranks.lua"
+name = "includes/mud_and_magick/ranks"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:orders"
+source = "lua/orders.lua"
+name = "includes/mud_and_magick/orders"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:workshop"
+source = "lua/workshop.lua"
+name = "includes/mud_and_magick/workshop"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:lore"
+source = "lua/lore.lua"
+name = "includes/mud_and_magick/lore"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:record"
+source = "lua/record.lua"
+name = "includes/mud_and_magick/record"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:atlas"
+source = "lua/atlas.lua"
+name = "includes/mud_and_magick/atlas"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:look"
+source = "lua/look.lua"
+name = "includes/mud_and_magick/look"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:rules"
+source = "lua/rules.lua"
+name = "includes/mud_and_magick/rules"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:prefs"
+source = "lua/prefs.lua"
+name = "includes/mud_and_magick/prefs"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:figures"
+source = "lua/figures.lua"
+name = "includes/mud_and_magick/figures"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:tour"
+source = "lua/tour.lua"
+name = "includes/mud_and_magick/tour"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:options"
+source = "lua/options.lua"
+name = "includes/mud_and_magick/options"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:roster"
+source = "lua/roster.lua"
+name = "includes/mud_and_magick/roster"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:treasure"
+source = "lua/treasure.lua"
+name = "includes/mud_and_magick/treasure"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:cavern"
+source = "lua/cavern.lua"
+name = "includes/mud_and_magick/cavern"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:hollow"
+source = "lua/hollow.lua"
+name = "includes/mud_and_magick/hollow"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:deep"
+source = "lua/deep.lua"
+name = "includes/mud_and_magick/deep"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:site"
+source = "lua/site.lua"
+name = "includes/mud_and_magick/site"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:delve"
+source = "lua/delve.lua"
+name = "includes/mud_and_magick/delve"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:deeds"
+source = "lua/deeds.lua"
+name = "includes/mud_and_magick/deeds"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:choice"
+source = "lua/choice.lua"
+name = "includes/mud_and_magick/choice"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:journal"
+source = "lua/journal.lua"
+name = "includes/mud_and_magick/journal"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:codec"
+source = "lua/codec.lua"
+name = "includes/mud_and_magick/codec"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:scene"
+source = "lua/scene.lua"
+name = "includes/mud_and_magick/scene"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:rooms"
+source = "lua/rooms.lua"
+name = "includes/mud_and_magick/rooms"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:grid"
+source = "lua/grid.lua"
+name = "includes/mud_and_magick/grid"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:battle"
+source = "lua/battle.lua"
+name = "includes/mud_and_magick/battle"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:combat"
+source = "lua/combat.lua"
+name = "includes/mud_and_magick/combat"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:gear"
+source = "lua/gear.lua"
+name = "includes/mud_and_magick/gear"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:origins"
+source = "lua/origins.lua"
+name = "includes/mud_and_magick/origins"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:nature"
+source = "lua/nature.lua"
+name = "includes/mud_and_magick/nature"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:growth"
+source = "lua/growth.lua"
+name = "includes/mud_and_magick/growth"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:people"
+source = "lua/people.lua"
+name = "includes/mud_and_magick/people"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:content"
+source = "lua/content.lua"
+name = "includes/mud_and_magick/content"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:magic"
+source = "lua/magic.lua"
+name = "includes/mud_and_magick/magic"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:sheet"
+source = "lua/sheet.lua"
+name = "includes/mud_and_magick/sheet"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:mind"
+source = "lua/mind.lua"
+name = "includes/mud_and_magick/mind"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:rig"
+source = "lua/rig.lua"
+name = "includes/mud_and_magick/rig"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:bar"
+source = "lua/bar.lua"
+name = "includes/mud_and_magick/bar"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:panel"
+source = "lua/panel.lua"
+name = "includes/mud_and_magick/panel"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:world"
+source = "lua/world.lua"
+name = "includes/mud_and_magick/world"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:camp"
+source = "lua/camp.lua"
+name = "includes/mud_and_magick/camp"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:craft"
+source = "lua/craft.lua"
+name = "includes/mud_and_magick/craft"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:town"
+source = "lua/town.lua"
+name = "includes/mud_and_magick/town"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:window"
+source = "lua/window.lua"
+name = "includes/mud_and_magick/window"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:market"
+source = "lua/market.lua"
+name = "includes/mud_and_magick/market"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:rest"
+source = "lua/rest.lua"
+name = "includes/mud_and_magick/rest"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:checkpoint"
+source = "lua/checkpoint.lua"
+name = "includes/mud_and_magick/checkpoint"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:mode"
+source = "lua/mode.lua"
+name = "includes/mud_and_magick/mode"
+before = "main.lua"
+
+[[patches]]
+[patches.copy]
+target = "main.lua"
+position = "append"
+payload = 'MudMagick = require("includes/mud_and_magick/mode")'
+
+[[patches]]
+[patches.pattern]
+target = "main.lua"
+pattern = "function love.quit()"
+position = "after"
+times = 1
+payload = "if MudMagick and MudMagick.active() and not MudMagick.leave() then return true end"
+
+[[patches]]
+[patches.pattern]
+target = "main.lua"
+pattern = "function love.keypressed(key, scancode, isrepeat)"
+position = "after"
+times = 1
+payload = "if MudMagick and MudMagick.active() then return MudMagick.key(key, isrepeat) end"
+
+[[patches]]
+[patches.pattern]
+target = "main.lua"
+pattern = "function love.textinput(t)"
+position = "after"
+times = 1
+payload = "if MudMagick and (MudMagick.active() or MudMagick.menuType(t)) then return MudMagick.type(t) end"
+
+[[patches]]
+[patches.pattern]
+target = "includes/drawFiles.lua"
+pattern = "  displayMousePromptIcons()"
+position = "before"
+times = 1
+payload = "if MudMagick and MudMagick.active() then return end"
+
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:sky"
+source = "lua/sky.lua"
+name = "includes/mud_and_magick/sky"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:wild"
+source = "lua/wild.lua"
+name = "includes/mud_and_magick/wild"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:safety"
+source = "lua/safety.lua"
+name = "includes/mud_and_magick/safety"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "mud_and_magick:field"
+source = "lua/field.lua"
+name = "includes/mud_and_magick/field"
+before = "main.lua"

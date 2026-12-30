@@ -1,0 +1,50 @@
+#:schema https://gamiseus.github.io/schemas/qm.schema.json
+# Fantasy Wardrobe: loads its own three Lua files, and draws gripped weapons in the hand. The patches
+# that draw the bodies are the Modular Soldiers engine's, in qm/msEngine.toml (generated: see
+# tools/update_engine.py).
+[manifest]
+version = "0.1.0"
+priority = 30
+
+[[patches]]
+[patches.module]
+id = "fantasy_wardrobe:catalog"
+source = "catalog.lua"
+before = "main.lua"
+name = "includes/mods/fantasy_wardrobe/catalog"
+
+[[patches]]
+[patches.module]
+id = "fantasy_wardrobe:grips"
+source = "grips.lua"
+before = "main.lua"
+name = "includes/mods/fantasy_wardrobe/grips"
+
+[[patches]]
+[patches.module]
+id = "fantasy_wardrobe:wardrobe"
+source = "wardrobe.lua"
+before = "main.lua"
+name = "includes/mods/fantasy_wardrobe/wardrobe"
+
+# The engine first, then the wardrobe, which wraps two of its functions.
+[[patches]]
+[patches.copy]
+target = "main.lua"
+position = "append"
+payload = '''
+require("msEngine/fantasy_wardrobe")
+require("includes/mods/fantasy_wardrobe/wardrobe")
+'''
+
+# The game places every gun by the soldier's state, as if it were a rifle. A weapon with a grip
+# (grips.lua) is drawn in his hand instead, and the game's own drawing is skipped.
+[[patches]]
+[patches.pattern]
+id = "fantasy_wardrobe:weapon_in_hand"
+target = "includes/drawFiles.lua"
+pattern = "elseif(soldier.flamer <= 0)then"
+position = "before"
+match_indent = true
+times = 1
+payload = "elseif Wardrobe and Wardrobe.drawWeapon and Wardrobe.drawWeapon(soldier) then"

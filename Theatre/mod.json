@@ -1,0 +1,46 @@
+{
+  "$schema": "https://gamiseus.github.io/schemas/mod.schema.json",
+  "schema_version": 1,
+  "id": "theatre",
+  "name": "Theatre (2D engine)",
+  "version": "0.1.0",
+  "authors": [
+    "Persistent Mission project"
+  ],
+  "description": "A 2D engine layer for game modes: a large map with a vertical camera and mouse-wheel zoom, culling, a map sheet, and fixes that let PerfKit, TrueSight, Wayfinder and Squad Tactics work on big maps. Does nothing until a mode built on it starts a mission.",
+  "category": "Core",
+  "tags": [
+    "Library",
+    "Map",
+    "Camera"
+  ],
+  "load_priority": 50,
+  "game_version": ">=1.0",
+  "entry_patch": "qm.toml",
+  "relationships": {
+    "requires": {},
+    "recommends": {
+      "perfkit": "*",
+      "true_sight": "*",
+      "wayfinder": "*",
+      "squad_tactics": "*"
+    },
+    "suggests": {},
+    "conflicts": {
+      "ao_spike": "*"
+    },
+    "load_after": [
+      "perfkit",
+      "true_sight",
+      "wayfinder",
+      "squad_tactics"
+    ],
+    "load_before": [],
+    "provides": []
+  },
+  "min_qm": "3.0.0",
+  "qm_features": [
+    "particles",
+    "decals"
+  ]
+}

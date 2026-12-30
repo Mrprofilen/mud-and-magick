@@ -1,0 +1,540 @@
+#:schema https://gamiseus.github.io/schemas/qm.schema.json
+# Theatre: the 2D engine layer. Every patch only calls into theatre.lua or reads the globals it keeps:
+#   TheatreMapH  the map's height in px: 720 (the game's own) unless Theatre is begun
+#   TheatreCamY  the camera's vertical offset in px: 0 unless Theatre is begun
+# With Theatre not begun, every patched line behaves exactly as the game's.
+
+[manifest]
+version = "0.1.0"
+
+# ---------------------------------------------------------------------------------------------
+# Setup
+# ---------------------------------------------------------------------------------------------
+
+[[patches]]
+[patches.module]
+id = "theatre:module"
+group = "Setup"
+source = "theatre.lua"
+before = "main.lua"
+name = "includes/theatre"
+
+[[patches]]
+[patches.module]
+id = "theatre:module_cull"
+group = "Setup"
+source = "theatre_cull.lua"
+before = "main.lua"
+name = "includes/theatre_cull"
+
+[[patches]]
+[patches.module]
+id = "theatre:module_compat"
+group = "Setup"
+source = "theatre_compat.lua"
+before = "main.lua"
+name = "includes/theatre_compat"
+
+
+[[patches]]
+[patches.module]
+id = "theatre:module_gc"
+group = "Setup"
+source = "theatre_gc.lua"
+before = "main.lua"
+name = "includes/theatre_gc"
+
+[[patches]]
+[patches.module]
+id = "theatre:module_mapsheet"
+group = "Setup"
+source = "theatre_mapsheet.lua"
+before = "main.lua"
+name = "includes/theatre_mapsheet"
+
+[[patches]]
+[patches.module]
+id = "theatre:module_game"
+group = "Setup"
+source = "theatre_game.lua"
+before = "main.lua"
+name = "includes/theatre_game"
+
+[[patches]]
+[patches.module]
+id = "theatre:module_time"
+group = "Setup"
+source = "theatre_time.lua"
+before = "main.lua"
+name = "includes/theatre_time"
+
+[[patches]]
+[patches.module]
+id = "theatre:module_diag"
+group = "Setup"
+source = "theatre_diag.lua"
+before = "main.lua"
+name = "includes/theatre_diag"
+
+[[patches]]
+[patches.module]
+id = "theatre:module_strip"
+group = "Setup"
+source = "theatre_strip.lua"
+before = "main.lua"
+name = "includes/theatre_strip"
+
+[[patches]]
+[patches.pattern]
+id = "theatre:require"
+group = "Setup"
+target = "main.lua"
+pattern = 'require "includes/directives"'
+position = "after"
+payload = '''
+Theatre = require "includes/theatre"
+'''
+
+# love.mousepressed and the other callbacks are defined further down main.lua, so the mouse, wheel
+# and function wrappers go in when the game starts.
+[[patches]]
+[patches.pattern]
+id = "theatre:install"
+group = "Setup"
+target = "main.lua"
+pattern = "function love.load()"
+position = "after"
+times = 1
+payload = '''
+  if Theatre and Theatre.install then Theatre.install() end
+'''
+match_indent = true
+
+# QuarterMaster's input system re-wraps love.mousepressed, love.mousereleased and love.wheelmoved
+# whenever something else is in them, so wrapping those callbacks makes the two wrappers call each other
+# forever (stack overflow). The mouse is converted on the first line of the game's own handlers instead,
+# at the very end of every wrapper chain. The map sheet may take the click.
+[[patches]]
+[patches.pattern]
+id = "theatre:mouse_pressed"
+group = "Setup"
+target = "main.lua"
+pattern = "function love.mousepressed(x, y, button, istouch)"
+position = "after"
+times = 1
+payload = '''
+  if Theatre and Theatre.live() then local took, vx, vy = Theatre.mousePressed(x, y, button) if took then return end x, y = vx, vy end
+'''
+
+[[patches]]
+[patches.pattern]
+id = "theatre:mouse_released"
+group = "Setup"
+target = "main.lua"
+pattern = "function love.mousereleased(x,y,button)"
+position = "after"
+times = 1
+payload = '''
+  if Theatre and Theatre.live() then local took, vx, vy = Theatre.mouseReleased(x, y, button) if took then return end x, y = vx, vy end
+'''
+
+# Once per frame, before the game's update: diagnostics, collector pacing, the Wayfinder window,
+# the map sheet's drag, and whatever the mode adds.
+[[patches]]
+[patches.pattern]
+id = "theatre:pre_update"
+group = "Setup"
+target = "main.lua"
+pattern = "function love.update(dt)"
+position = "after"
+times = 1
+payload = '''
+  if Theatre then Theatre.preUpdate(dt) end
+'''
+
+# ---------------------------------------------------------------------------------------------
+# Drawing: ground, zoom, vertical camera, world overlay, HUD
+# ---------------------------------------------------------------------------------------------
+
+# The background is one image at the top of the screen. While live, the mode's ground (or the
+# background tiled) is drawn over the view instead, and the zoom (a scale) is applied from here on.
+[[patches]]
+[patches.pattern]
+id = "theatre:ground"
+group = "Drawing"
+target = "includes/drawFiles.lua"
+pattern = "if Mazocore.active(player) then Mazocore.Stream.drawGround(player) else love.graphics.draw(bg, player.bgx, 0) end"
+position = "at"
+times = 1
+payload = "if Theatre and Theatre.live() then Theatre.drawGround() elseif Mazocore.active(player) then Mazocore.Stream.drawGround(player) else love.graphics.draw(bg, player.bgx, 0) end"
+
+# The selection box is drawn next, before the world transform, at the mouse as the game sees it (which includes the
+# vertical camera offset).
+[[patches]]
+[patches.pattern]
+id = "theatre:selection_box"
+group = "Drawing"
+target = "includes/drawFiles.lua"
+pattern = "if selecting and not landingTime then drawSelection() end"
+position = "at"
+times = 1
+payload = "if selecting and not landingTime then love.graphics.translate(0, -(TheatreCamY or 0)) drawSelection() love.graphics.translate(0, TheatreCamY or 0) end"
+
+# The world transform: add the vertical camera offset (0 unless Theatre is begun).
+[[patches]]
+[patches.pattern]
+id = "theatre:world_transform"
+group = "Drawing"
+target = "includes/drawFiles.lua"
+pattern = "love.graphics.translate(-player.screenx, -player.screeny)"
+position = "at"
+times = 1
+payload = "love.graphics.translate(-player.screenx, -player.screeny - (TheatreCamY or 0))"
+
+# World-space overlay (squad markers, the sector grid, the mode's), where the other mods draw theirs.
+[[patches]]
+[patches.pattern]
+id = "theatre:world_overlay"
+group = "Drawing"
+target = "includes/drawFiles.lua"
+pattern = "--cues"
+position = "before"
+times = 1
+payload = '''
+  if Theatre and Theatre.live() then Theatre.drawWorldOverlay() end
+'''
+
+# Everything after this line is the HUD: drawn unscaled, at the game's own screen positions.
+[[patches]]
+[patches.pattern]
+id = "theatre:hud"
+group = "Drawing"
+target = "includes/drawFiles.lua"
+pattern = "if(lightningFlash == 1) then"
+position = "before"
+times = 1
+payload = '''
+  if Theatre and Theatre.live() then Theatre.beginHud() end
+'''
+match_indent = true
+
+# ---------------------------------------------------------------------------------------------
+# Map height: the game clamps positions and targets to its 720 px strip
+# ---------------------------------------------------------------------------------------------
+
+# Vehicles only shoot and are only shot at between y 0 and 720 (vehicleUpdate, vehicleAI, the hull guns, a soldier's
+# choice of vehicle target).
+[[patches]]
+[patches.regex]
+id = "theatre:h_vehicle_checks"
+group = "Map height"
+target = "includes/ai.lua"
+pattern = '\.y < (?P<h>720)\b'
+root_capture = "h"
+position = "at"
+payload = "(TheatreMapH or 720)"
+times = 10
+
+# Soldiers walking round fire and wire (escape, bypass) keep to y 10-710.
+[[patches]]
+[patches.regex]
+id = "theatre:h_hazard_escape"
+group = "Map height"
+target = "includes/infantryHazards.lua"
+pattern = 'cy >= 10 and cy <= (?P<h>710) then'
+root_capture = "h"
+position = "at"
+times = 1
+payload = "(TheatreMapH or 720) - 10"
+
+[[patches]]
+[patches.pattern]
+id = "theatre:h_hazard_bypass"
+group = "Map height"
+target = "includes/infantryHazards.lua"
+pattern = "local lo, hi = 10, 710"
+position = "at"
+times = 1
+payload = "local lo, hi = 10, (TheatreMapH or 720) - 10"
+
+# The Germans' vehicles: a way round something keeps to y 45-675; one off screen pushes through sooner.
+[[patches]]
+[patches.regex]
+id = "theatre:h_traffic_lane"
+group = "Map height"
+target = "includes/vehicleTraffic.lua"
+pattern = 'around < 45 or around > (?P<h>675)\)'
+root_capture = "h"
+position = "at"
+times = 1
+payload = "(TheatreMapH or 720) - 45"
+
+[[patches]]
+[patches.pattern]
+id = "theatre:h_traffic_screen"
+group = "Map height"
+target = "includes/vehicleTraffic.lua"
+pattern = "local sy = veh.y - (player.masterScreeny or player.screeny or 0)"
+position = "at"
+times = 1
+payload = "local sy = veh.y - (player.masterScreeny or player.screeny or 0) - (TheatreCamY or 0)"
+
+# infantryUpdate: a target below 720 is moved to 710.
+[[patches]]
+[patches.regex]
+id = "theatre:h_infantry_target_check"
+group = "Map height"
+target = "includes/ai.lua"
+pattern = 'targety > (?P<h>720)\) then'
+root_capture = "h"
+position = "at"
+times = 1
+payload = "(TheatreMapH or 720)"
+
+[[patches]]
+[patches.pattern]
+id = "theatre:h_infantry_target_set"
+group = "Map height"
+target = "includes/ai.lua"
+pattern = "player.deployedTroops[i].targety = 710"
+position = "at"
+times = 1
+payload = "player.deployedTroops[i].targety = (TheatreMapH or 720) - 10"
+
+# sanityCheck and sanityCheck2: targets clamped to 710.
+[[patches]]
+[patches.regex]
+id = "theatre:h_sanity_check"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'targety > (?P<h>710)'
+root_capture = "h"
+position = "at"
+times = 2
+payload = "(TheatreMapH or 720) - 10"
+
+[[patches]]
+[patches.regex]
+id = "theatre:h_sanity_set"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'targety  = (?P<h>710)'
+root_capture = "h"
+position = "at"
+times = 2
+payload = "(TheatreMapH or 720) - 10"
+
+# sanityCheck2: in Classic, an allied soldier below 720 is sent back to 600.
+[[patches]]
+[patches.pattern]
+id = "theatre:h_sanity2_check"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = "if(dude.y > 720) then"
+position = "at"
+times = 1
+payload = "if(dude.y > (TheatreMapH or 720)) then"
+
+[[patches]]
+[patches.pattern]
+id = "theatre:h_sanity2_set"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = "dude.targety = 600"
+position = "at"
+times = 1
+payload = "dude.targety = (TheatreMapH or 720) - 120"
+
+# gotoClosestCover and gotoClosestCover2: cover spots clamped to 710.
+[[patches]]
+[patches.pattern]
+id = "theatre:h_cover"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = "if y > 710 then y = 710 end"
+position = "at"
+times = 1
+payload = "if y > (TheatreMapH or 720) - 10 then y = (TheatreMapH or 720) - 10 end"
+
+[[patches]]
+[patches.pattern]
+id = "theatre:h_cover2_check"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = "if(y > 710) then"
+position = "at"
+times = 1
+payload = "if(y > (TheatreMapH or 720) - 10) then"
+
+[[patches]]
+[patches.pattern]
+id = "theatre:h_cover2_set"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = "      y  = 710"
+position = "at"
+times = 1
+payload = "      y  = (TheatreMapH or 720) - 10"
+
+# screenSanity: everything kept above 710.
+[[patches]]
+[patches.pattern]
+id = "theatre:h_screen_sanity_check"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = "if(stuff.y > 710) then"
+position = "at"
+times = 1
+payload = "if(stuff.y > (TheatreMapH or 720) - 10) then"
+
+[[patches]]
+[patches.pattern]
+id = "theatre:h_screen_sanity_set"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = "stuff.y = 710"
+position = "at"
+times = 1
+payload = "stuff.y = (TheatreMapH or 720) - 10"
+
+# vehicleCleanup: a vehicle below y 1010 is "off the map" and deleted.
+[[patches]]
+[patches.regex]
+id = "theatre:h_vehicle_cleanup"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'truck\.y > (?P<h>1010)\)'
+root_capture = "h"
+position = "at"
+times = 1
+payload = "(TheatreMapH or 720) + 290"
+
+# Neutrals (animals, civilians) below y 900 are deleted.
+[[patches]]
+[patches.regex]
+id = "theatre:h_neutrals_cleanup"
+group = "Map height"
+target = "includes/ai.lua"
+pattern = 'neutrals\]\.y > (?P<h>900) or'
+root_capture = "h"
+position = "at"
+times = 1
+payload = "(TheatreMapH or 720) + 180"
+
+# Classic's radar (Build menu) is kept between y 50 and 670.
+[[patches]]
+[patches.pattern]
+id = "theatre:h_radar_check"
+group = "Map height"
+target = "includes/mnb2.lua"
+pattern = "if(player.placeables[#player.placeables].y > 670) then"
+position = "at"
+times = 1
+payload = "if(player.placeables[#player.placeables].y > (TheatreMapH or 720) - 50) then"
+
+[[patches]]
+[patches.pattern]
+id = "theatre:h_radar_set"
+group = "Map height"
+target = "includes/mnb2.lua"
+pattern = "player.placeables[#player.placeables].y = 670"
+position = "at"
+times = 1
+payload = "player.placeables[#player.placeables].y = (TheatreMapH or 720) - 50"
+
+# Artillery, mortars, air bursts, rockets: a shell outside y 0-720 is re-rolled into the strip or clamped to 720
+# (theatre_strip.lua keeps it on the map instead).
+[[patches]]
+[patches.regex]
+id = "theatre:h_blast_check"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'blasty > (?P<h>720)'
+root_capture = "h"
+position = "at"
+times = 12
+payload = "(TheatreMapH or 720)"
+
+[[patches]]
+[patches.regex]
+id = "theatre:h_blast_reroll"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'blasty = (?P<h>randNbr\(720\))'
+root_capture = "h"
+position = "at"
+times = 7
+payload = "(Theatre and Theatre.stripReroll and Theatre.stripReroll(blasty) or randNbr(720))"
+
+[[patches]]
+[patches.regex]
+id = "theatre:h_blast_clamp"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'blasty = (?P<h>720)\b'
+root_capture = "h"
+position = "at"
+times = 2
+payload = "(TheatreMapH or 720)"
+
+# Sound volume, explosion light and similar effects: the game measures the distance from
+# (x-640, y-360) to (player.screenx, player.screeny), i.e. from the centre of an unzoomed view at
+# the top of the map. Those calls go to TheatreEarCheck, which measures from the real view centre
+# and allows for the zoom (vanilla distance outside Theatre).
+[[patches]]
+[patches.regex]
+id = "theatre:ear_urb"
+group = "Sound"
+target = "includes/urb_engine.lua"
+pattern = '(?P<fn>distanceCheck)\([^,()]*- *640, *[^,()]*- *360, *player\.screenx, *player\.screeny\)'
+root_capture = "fn"
+position = "at"
+payload = "TheatreEarCheck"
+times = 46
+
+[[patches]]
+[patches.regex]
+id = "theatre:ear_draw"
+group = "Sound"
+target = "includes/drawFiles.lua"
+pattern = '(?P<fn>distanceCheck)\([^,()]*- *640, *[^,()]*- *360, *player\.screenx, *player\.screeny\)'
+root_capture = "fn"
+position = "at"
+payload = "TheatreEarCheck"
+times = 1
+
+# Medic kit: the dead counted near a kit only while on the map.
+[[patches]]
+[patches.regex]
+id = "theatre:h_kit"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = '\]\.y < (?P<h>721) and'
+root_capture = "h"
+position = "at"
+times = 1
+payload = "(TheatreMapH or 720) + 1"
+
+# Fire: a soldier burnt by a fire runs 500 px east (Germans) or west, clamped to x 12700 / 200 (Classic's strip):
+# on a Theatre map he runs 500 px straight away from the fire, kept on the map (Theatre.fleeFire sets targety too).
+[[patches]]
+[patches.regex]
+id = "theatre:flee_fire_axis"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'dude\.targetx = (?P<r>math\.min\(dude\.x \+ 500, 12700\))'
+root_capture = "r"
+position = "at"
+times = 1
+payload = "(Theatre and Theatre.fleeFire and Theatre.fleeFire(dude, firez) or math.min(dude.x + 500, 12700))"
+
+[[patches]]
+[patches.regex]
+id = "theatre:flee_fire_allied"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'dude\.targetx = (?P<r>math\.max\(dude\.x - 500, 200\))'
+root_capture = "r"
+position = "at"
+times = 1
+payload = "(Theatre and Theatre.fleeFire and Theatre.fleeFire(dude, firez) or math.max(dude.x - 500, 200))"

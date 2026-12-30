@@ -1,0 +1,96 @@
+#:schema https://gamiseus.github.io/schemas/config.schema.json
+name = "Fantasy Wardrobe"
+
+[[options]]
+id = "auto_elves"
+label = "Allied soldiers are elves"
+type = "checkbox"
+default = true
+description = "Every allied soldier without a look gets a random elf the first time he is drawn. He keeps it."
+
+[[options]]
+id = "test_keys"
+label = "Test keys"
+type = "checkbox"
+default = true
+description = "For mod makers, in a battle, on the selected soldiers (all of yours if none is selected). Ctrl+Shift+ L new look, E armour, G headgear, C cloak, S shield, O random outfit, W weapon in hand (looks only), P reload the painted art."
+
+[[keybinds]]
+id = "fantasy_wardrobe_look"
+name = "Test: new random look"
+category = "Testing"
+tab = "Fantasy Wardrobe"
+default = "l"
+modifiers = ["ctrl", "shift"]
+description = "Needs Test keys on."
+on_trigger = "Wardrobe.testLook"
+
+[[keybinds]]
+id = "fantasy_wardrobe_chest"
+name = "Test: next armour"
+category = "Testing"
+tab = "Fantasy Wardrobe"
+default = "e"
+modifiers = ["ctrl", "shift"]
+description = "Needs Test keys on. Goes through every chest item, then none."
+on_trigger = "Wardrobe.testChest"
+
+[[keybinds]]
+id = "fantasy_wardrobe_head"
+name = "Test: next headgear"
+category = "Testing"
+tab = "Fantasy Wardrobe"
+default = "g"
+modifiers = ["ctrl", "shift"]
+description = "Needs Test keys on. Goes through every head item, then none."
+on_trigger = "Wardrobe.testHead"
+
+[[keybinds]]
+id = "fantasy_wardrobe_cloak"
+name = "Test: next cloak"
+category = "Testing"
+tab = "Fantasy Wardrobe"
+default = "c"
+modifiers = ["ctrl", "shift"]
+description = "Needs Test keys on. Goes through every cloak, then none."
+on_trigger = "Wardrobe.testCloak"
+
+[[keybinds]]
+id = "fantasy_wardrobe_shield"
+name = "Test: next shield"
+category = "Testing"
+tab = "Fantasy Wardrobe"
+default = "s"
+modifiers = ["ctrl", "shift"]
+description = "Needs Test keys on. Goes through every shield, then none. In his hand with a sword, short spear or wand, else on his back."
+on_trigger = "Wardrobe.testShield"
+
+[[keybinds]]
+id = "fantasy_wardrobe_outfit"
+name = "Test: random outfits"
+category = "Testing"
+tab = "Fantasy Wardrobe"
+default = "o"
+modifiers = ["ctrl", "shift"]
+description = "Needs Test keys on. A random item, or none, in every slot."
+on_trigger = "Wardrobe.testOutfit"
+
+[[keybinds]]
+id = "fantasy_wardrobe_weapon"
+name = "Test: next weapon in hand"
+category = "Testing"
+tab = "Fantasy Wardrobe"
+default = "w"
+modifiers = ["ctrl", "shift"]
+description = "Needs Test keys on. Placeholder sword, greatsword, long spear, short spear, bow, staff and wand, then his own gun. Looks only: he still shoots."
+on_trigger = "Wardrobe.testWeapon"
+
+[[keybinds]]
+id = "fantasy_wardrobe_reload"
+name = "Test: reload the art"
+category = "Testing"
+tab = "Fantasy Wardrobe"
+default = "p"
+modifiers = ["ctrl", "shift"]
+description = "Needs Test keys on. Reads the PNGs in the installed mod's layers folder again."
+on_trigger = "Wardrobe.testReload"
