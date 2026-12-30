@@ -5,7 +5,7 @@ priority = 70
 [publish]
 repository = "Mrprofilen/mud-and-magick"
 summary = "Hire a party at the frontier camp and fight your way down Blackroot Cavern to the goblin king. This alpha includes Fantasy Wardrobe and Theatre."
-image = "card.png"
+image = "browse.png"
 
 # The window icon and the title need no patch: assets/ui replaces the game's files. The emblem is a new picture, the
 # global mm_emblem.

@@ -18,6 +18,8 @@ The first time you open a window, the game offers a short tour of it. You can se
 
 You can change most keys under **F1**, **Keys**. This guide uses the default keys.
 
+If you use QuarterMaster 3.x, open **Mods** > **Browse** and choose **Reinstall** on Mud and Magick to get all three mods again. **Update** only updates Mud and Magick.
+
 ## Selecting and moving
 
 - Click someone to select them, or drag a box around several people. Hold **Shift** to add to the selection. The keys **1** to **9** select one person and **Tab** selects everyone. Click empty ground to deselect.

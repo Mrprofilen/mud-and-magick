@@ -1,10 +1,10 @@
 {
-  "qm_features": ["ui"],
+  "qm_features": ["ui", "sprite_sizes"],
   "schema_version": 1,
   "id": "mud_and_magick",
   "name": "Mud and Magick",
   "version": "0.10.0",
-  "authors": ["Mud and Magick project"],
+  "authors": ["Mrprofilen"],
   "description": "A fantasy dungeon crawler. Start alone in a frontier camp, hire a party and fight through the five floors of Blackroot Cavern to the goblin king, or see how deep you can get in the endless Hollowdeep. While this mod is on, the main menu only shows Mud and Magick. Campaign, Classic, Mazocore and Trench are hidden, and their saves are not changed.",
   "category": "Gameplay",
   "load_priority": 70,

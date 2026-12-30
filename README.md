@@ -19,6 +19,8 @@ You'll need Mud and Blood and [QuarterMaster 3.2.0 or newer](https://github.com/
 
 To get the normal Mud and Blood menu back, switch to your old profile in QuarterMaster.
 
+If you use QuarterMaster 3.x, open **Mods** > **Browse** and choose **Reinstall** on Mud and Magick to get all three mods again. **Update** only updates Mud and Magick.
+
 ## What's in the ZIP?
 
 - **Mud and Magick** adds the frontier camp, dungeons, adventurers, enemies and spells. It also replaces the main menu while you play.
