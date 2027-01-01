@@ -2,7 +2,7 @@
 
 Mud and Magick turns Mud and Blood into a fantasy dungeon crawler that you play in real time and can pause at any moment. You start alone in a frontier camp with one person and a little money. Hire a party, buy supplies and fight your way down the five floors of Blackroot Cavern to a goblin king, or see how deep you can get in the endless Hollowdeep. Wounds take time to heal, the dead stay dead, and the world remembers what you did in it, even if your whole party dies.
 
-This is version 0.10.0, an alpha. Testing of the first playable version is still going on.
+This is version 0.10.1, an alpha for Mud and Blood 1.0b. Testing of the first playable version is still going on.
 
 
 <a id="run-the-prototype"></a>

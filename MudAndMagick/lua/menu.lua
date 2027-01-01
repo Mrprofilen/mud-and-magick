@@ -1,6 +1,6 @@
 -- The main menu, drawn through QuarterMaster's QM.UI in place of the game's own page.
 local ID = "mud_and_magick"
-local VERSION = "0.10.0 alpha"   -- testers report it. tools/release.py compares it with qm.toml and mod.json
+local VERSION = "0.10.1 alpha"   -- testers report it. tools/release.py compares it with qm.toml and mod.json
 local U = QM.UI
 local UI = require("includes/trenchUI")
 local Chrome = require("includes/menuChrome")

@@ -8,12 +8,12 @@ Anyone who dies stays dead. If you lose the whole party, you start with a new ad
 
 ## Play the alpha
 
-[Download Mud and Magick 0.10.0 alpha](https://github.com/Mrprofilen/mud-and-magick/releases/download/v0.10.0-alpha/MudAndMagick-0.10.0-alpha.zip) · [Tester guide](https://github.com/Mrprofilen/mud-and-magick/releases/download/v0.10.0-alpha/MudAndMagick-tester-guide.md)
+[Download Mud and Magick 0.10.1 alpha](https://github.com/Mrprofilen/mud-and-magick/releases/download/v0.10.1-alpha/MudAndMagick-0.10.1-alpha.zip) · [Tester guide](https://github.com/Mrprofilen/mud-and-magick/releases/download/v0.10.1-alpha/MudAndMagick-tester-guide.md)
 
-You'll need Mud and Blood and [QuarterMaster 3.2.0 or newer](https://github.com/Gamiseus/QuarterMaster/releases).
+You'll need Mud and Blood 1.0b and [QuarterMaster 3.2.0 or newer](https://github.com/Gamiseus/QuarterMaster/releases).
 
 1. Open QuarterMaster, click the profile name in the title bar and choose **New profile**. This keeps your usual saves separate.
-2. Drag **MudAndMagick-0.10.0-alpha.zip** onto the QuarterMaster window. Leave it zipped.
+2. Drag **MudAndMagick-0.10.1-alpha.zip** onto the QuarterMaster window. Leave it zipped.
 3. Turn on **Theatre**, **Fantasy Wardrobe** and **Mud and Magick**. Leave other mods off for this test.
 4. Click **Launch**, then **BEGIN EXPEDITION**. Choose **Show me around** for a short tour.
 

@@ -5,7 +5,7 @@
 # With Theatre not begun, every patched line behaves exactly as the game's.
 
 [manifest]
-version = "0.1.0"
+version = "0.1.1"
 
 # ---------------------------------------------------------------------------------------------
 # Setup
@@ -168,19 +168,9 @@ position = "at"
 times = 1
 payload = "if Theatre and Theatre.live() then Theatre.drawGround() elseif Mazocore.active(player) then Mazocore.Stream.drawGround(player) else love.graphics.draw(bg, player.bgx, 0) end"
 
-# The selection box is drawn next, before the world transform, at the mouse as the game sees it (which includes the
-# vertical camera offset).
-[[patches]]
-[patches.pattern]
-id = "theatre:selection_box"
-group = "Drawing"
-target = "includes/drawFiles.lua"
-pattern = "if selecting and not landingTime then drawSelection() end"
-position = "at"
-times = 1
-payload = "if selecting and not landingTime then love.graphics.translate(0, -(TheatreCamY or 0)) drawSelection() love.graphics.translate(0, TheatreCamY or 0) end"
-
-# The world transform: add the vertical camera offset (0 unless Theatre is begun).
+# The world transform: add the vertical camera offset (0 unless Theatre is begun). The selection box needs no patch of
+# its own since 1.0b: the game draws it after this line and undoes only screenx and screeny, so the offset stays, and
+# cancels the one in the mouse position the game sees.
 [[patches]]
 [patches.pattern]
 id = "theatre:world_transform"
@@ -223,7 +213,7 @@ match_indent = true
 # ---------------------------------------------------------------------------------------------
 
 # Vehicles only shoot and are only shot at between y 0 and 720 (vehicleUpdate, vehicleAI, the hull guns, a soldier's
-# choice of vehicle target).
+# choice of vehicle target, and since 1.0b whether one is in reach). The last match is the Priest's tip bubble.
 [[patches]]
 [patches.regex]
 id = "theatre:h_vehicle_checks"
@@ -233,7 +223,7 @@ pattern = '\.y < (?P<h>720)\b'
 root_capture = "h"
 position = "at"
 payload = "(TheatreMapH or 720)"
-times = 10
+times = 11
 
 # Soldiers walking round fire and wire (escape, bypass) keep to y 10-710.
 [[patches]]
@@ -256,6 +246,18 @@ pattern = "local lo, hi = 10, 710"
 position = "at"
 times = 1
 payload = "local lo, hi = 10, (TheatreMapH or 720) - 10"
+
+# 1.0b: a route round several fires and wire by their corners keeps to y 10-710 too.
+[[patches]]
+[patches.regex]
+id = "theatre:h_hazard_corner"
+group = "Map height"
+target = "includes/infantryHazards.lua"
+pattern = 'cy<10 or cy>(?P<h>710) then'
+root_capture = "h"
+position = "at"
+times = 1
+payload = "(TheatreMapH or 720) - 10"
 
 # The Germans' vehicles: a way round something keeps to y 45-675; one off screen pushes through sooner.
 [[patches]]
@@ -475,6 +477,42 @@ pattern = 'blasty = (?P<h>720)\b'
 root_capture = "h"
 position = "at"
 times = 2
+payload = "(TheatreMapH or 720)"
+
+# 1.0b: howitzer shells and rockets still outside after the re-rolls are clamped to y 0-720.
+[[patches]]
+[patches.regex]
+id = "theatre:h_blast_max"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'math\.min\((?P<h>720), blasty\)'
+root_capture = "h"
+position = "at"
+times = 2
+payload = "(TheatreMapH or 720)"
+
+# 1.0b: a round that reaches a man already killed shows its hit or miss only between y 0 and 720.
+[[patches]]
+[patches.regex]
+id = "theatre:h_body_impact"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'target\.y > (?P<h>720) then return true end'
+root_capture = "h"
+position = "at"
+times = 1
+payload = "(TheatreMapH or 720)"
+
+# 1.0b: the quad gun fires only at targets between y 0 and 720.
+[[patches]]
+[patches.regex]
+id = "theatre:h_quad_target"
+group = "Map height"
+target = "includes/urb_engine.lua"
+pattern = 'target\.y > 0 and target\.y < (?P<h>720)\b'
+root_capture = "h"
+position = "at"
+times = 1
 payload = "(TheatreMapH or 720)"
 
 # Sound volume, explosion light and similar effects: the game measures the distance from

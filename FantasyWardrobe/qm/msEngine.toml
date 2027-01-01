@@ -11,7 +11,7 @@
 # game's line is wrapped once however many mods carry the engine. The extra line
 # after a body is left on the ground only sets the same field again.
 [manifest]
-version = "0.1.0"
+version = "0.1.1"
 priority = 30
 
 # (each patch has an id: without one QuarterMaster numbers them per target, and
@@ -23,15 +23,17 @@ source = "msEngine.lua"
 before = "main.lua"
 name = "msEngine/fantasy_wardrobe"
 
-# a body left on the ground keeps its soldier's variant, for its picture
+# a body left on the ground keeps its soldier's variant, for its picture; a burnt one
+# (game 1.0b names it on the same line) stays the game's
+# (changed for 1.0b by Fantasy Wardrobe's tools/update_engine.py)
 [[patches]]
-[patches.pattern]
+[patches.regex]
 id = "msEngine-deadVariant"
 target = "includes/urb_engine.lua"
-pattern = 'player.deco[#player.deco].name = dude.tag.."_dead"'
+pattern = 'player\.deco\[#player\.deco\]\.name = (?:outcome == "burn" and "allied_deadBBQ" or )?dude\.tag\.\."_dead"'
 position = "after"
-match_indent = true
-payload = "player.deco[#player.deco].modularVariant = dude.modularVariant"
+times = 2
+payload = ' if player.deco[#player.deco].name ~= "allied_deadBBQ" then player.deco[#player.deco].modularVariant = dude.modularVariant end'
 
 # bodies on the ground: a variant's or a reskin's dead frame first (game 1.0: the deco
 # loop reads `local deco = player.deco[n]`; a Pionier's own dead frame still comes first)

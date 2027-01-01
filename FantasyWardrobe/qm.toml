@@ -3,7 +3,7 @@
 # that draw the bodies are the Modular Soldiers engine's, in qm/msEngine.toml (generated: see
 # tools/update_engine.py).
 [manifest]
-version = "0.1.0"
+version = "0.1.1"
 priority = 30
 
 [[patches]]

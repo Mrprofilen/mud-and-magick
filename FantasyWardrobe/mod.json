@@ -3,7 +3,7 @@
   "schema_version": 1,
   "id": "fantasy_wardrobe",
   "name": "Fantasy Wardrobe",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "authors": ["Mrprofilen"],
   "description": "Elves whose hair, clothes, armour, cloaks and headgear are separate painted layers, stacked per soldier and drawn in every pose, and melee weapons and bows held properly. The character sprites of a fantasy conversion.",
   "category": "Visuals",

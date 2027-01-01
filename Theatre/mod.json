@@ -3,7 +3,7 @@
   "schema_version": 1,
   "id": "theatre",
   "name": "Theatre (2D engine)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "authors": [
     "Mrprofilen"
   ],
@@ -15,7 +15,7 @@
     "Camera"
   ],
   "load_priority": 50,
-  "game_version": ">=1.0",
+  "game_version": "1.0b",
   "entry_patch": "qm.toml",
   "relationships": {
     "requires": {},
